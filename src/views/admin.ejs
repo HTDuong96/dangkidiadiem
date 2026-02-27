@@ -1,0 +1,105 @@
+<%- include('partials/head', { title: 'Quản trị', user, flash }) %>
+
+<div class="grid lg:grid-cols-3 gap-6">
+  <section class="bg-white rounded-lg shadow p-5 lg:col-span-1 space-y-4">
+    <h2 class="font-semibold text-lg">Tạo đợt đăng ký mới</h2>
+    <form method="post" action="/admin/campaign" class="space-y-3">
+      <div>
+        <label class="block text-sm mb-1">Tên đợt</label>
+        <input name="campaign_name" class="w-full border rounded px-3 py-2" required placeholder="VD: Trải nghiệm HK2" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-sm mb-1">Bắt đầu</label>
+          <input type="datetime-local" name="starts_at" class="w-full border rounded px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Kết thúc</label>
+          <input type="datetime-local" name="ends_at" class="w-full border rounded px-3 py-2" />
+        </div>
+      </div>
+
+      <% [1,2,3,4].forEach((idx) => { %>
+      <div class="border rounded p-3 space-y-2">
+        <div class="font-medium text-sm">Địa điểm <%= idx %></div>
+        <input name="place_name_<%= idx %>" class="w-full border rounded px-3 py-2" placeholder="Tên địa điểm" required />
+        <input type="number" min="0" name="capacity_<%= idx %>" class="w-full border rounded px-3 py-2" placeholder="Số lượng" required />
+      </div>
+      <% }) %>
+
+      <button class="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700" type="submit">Mở đợt đăng ký</button>
+    </form>
+  </section>
+
+  <section class="bg-white rounded-lg shadow p-5 lg:col-span-2 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-semibold text-lg">Đợt hiện tại</h2>
+      <div class="flex gap-2">
+        <a href="/admin/export.xlsx" class="px-3 py-2 rounded bg-green-600 text-white hover:bg-green-700 text-sm">Xuất Excel</a>
+        <form method="post" action="/admin/campaign/close">
+          <button class="px-3 py-2 rounded bg-red-600 text-white hover:bg-red-700 text-sm" type="submit">Đóng đăng ký</button>
+        </form>
+      </div>
+    </div>
+
+    <% if (!campaign) { %>
+      <div class="text-sm text-amber-700 bg-amber-100 px-3 py-2 rounded">Chưa có đợt đăng ký đang mở.</div>
+    <% } else { %>
+      <div class="text-sm text-slate-700">
+        <div><strong>Tên đợt:</strong> <%= campaign.name %></div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="border px-2 py-1 text-left">Địa điểm</th>
+              <th class="border px-2 py-1">Chỉ tiêu</th>
+              <th class="border px-2 py-1">Đã đăng ký</th>
+              <th class="border px-2 py-1">Còn lại</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% places.forEach((item) => { %>
+            <tr>
+              <td class="border px-2 py-1"><%= item.name %></td>
+              <td class="border px-2 py-1 text-center"><%= item.capacity %></td>
+              <td class="border px-2 py-1 text-center"><%= item.capacity - item.remaining_seats %></td>
+              <td class="border px-2 py-1 text-center"><%= item.remaining_seats %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="font-semibold mt-4">Danh sách học sinh đã đăng ký</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-100">
+              <th class="border px-2 py-1 text-left">Họ tên</th>
+              <th class="border px-2 py-1">Lớp</th>
+              <th class="border px-2 py-1 text-left">Email</th>
+              <th class="border px-2 py-1 text-left">Địa điểm</th>
+              <th class="border px-2 py-1">Mã</th>
+              <th class="border px-2 py-1">Thời gian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% registrations.forEach((item) => { %>
+            <tr>
+              <td class="border px-2 py-1"><%= item.full_name_snapshot %></td>
+              <td class="border px-2 py-1 text-center"><%= item.class_name_snapshot %></td>
+              <td class="border px-2 py-1"><%= item.email %></td>
+              <td class="border px-2 py-1"><%= item.place_name %></td>
+              <td class="border px-2 py-1 text-center"><%= item.confirmation_code %></td>
+              <td class="border px-2 py-1"><%= new Date(item.created_at).toLocaleString('vi-VN') %></td>
+            </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</div>
+
+<%- include('partials/foot') %>

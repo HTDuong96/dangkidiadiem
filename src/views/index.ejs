@@ -1,0 +1,25 @@
+<%- include('partials/head', { title: 'Trang chủ', user, flash }) %>
+
+<div class="bg-white rounded-lg shadow p-6 space-y-4">
+  <p>Hệ thống cho phép mỗi học sinh đăng ký đúng 1 địa điểm trải nghiệm trong đợt hiện tại.</p>
+  <% if (campaign) { %>
+  <div class="text-sm text-slate-700">
+    <div><strong>Đợt đang mở:</strong> <%= campaign.name %></div>
+  </div>
+  <% } else { %>
+  <div class="text-sm text-amber-700 bg-amber-100 px-3 py-2 rounded">Hiện chưa có đợt đăng ký mở.</div>
+  <% } %>
+
+  <% if (!isAuthenticated) { %>
+  <a href="/auth/google" class="inline-block px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Đăng nhập bằng Gmail</a>
+  <% } else { %>
+  <div class="flex gap-3">
+    <a href="/student" class="inline-block px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700">Vào trang học sinh</a>
+    <% if (isAdmin) { %>
+    <a href="/admin" class="inline-block px-4 py-2 rounded bg-slate-700 text-white hover:bg-slate-800">Vào trang quản trị</a>
+    <% } %>
+  </div>
+  <% } %>
+</div>
+
+<%- include('partials/foot') %>

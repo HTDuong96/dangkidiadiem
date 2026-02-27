@@ -1,0 +1,41 @@
+{
+  "name": "dangkidiadiem",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "preflight": "node scripts/preflight.js",
+    "db:reset": "node scripts/reset-db.js",
+    "seed:campaign": "node scripts/seed-campaign.js",
+    "seed:quick": "npm run db:reset && npm run seed:campaign",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HTDuong96/dangkidiadiem.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/HTDuong96/dangkidiadiem/issues"
+  },
+  "homepage": "https://github.com/HTDuong96/dangkidiadiem#readme",
+  "dependencies": {
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^17.3.1",
+    "ejs": "^4.0.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "helmet": "^8.1.0",
+    "method-override": "^3.0.0",
+    "morgan": "^1.10.1",
+    "nodemailer": "^8.0.1",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "pg": "^8.19.0"
+  }
+}
